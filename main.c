@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <stdlib.h>
 #include <pthread.h>
 #include <semaphore.h>
@@ -8,7 +7,8 @@
 #define NUM_AUTO    12          /* >= 10 thread auto */
 #define DURATA_VERDE 3          /* secondi di verde per gruppo */
 #define TEMPO_MIN    1
-#define TEMPO_MAX    3
+#define TEMPO_MAX    3#include <stdio.h>
+
 
 typedef enum { NORD = 0, SUD, EST, OVEST } Direzione;
 typedef enum { NORMALE = 0, EMERGENZA }    Tipo;
