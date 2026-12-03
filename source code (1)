@@ -1,0 +1,46 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <pthread.h>
+#include <semaphore.h>
+#include <time.h>
+
+#ifdef USE_RAYLIB
+#include "raylib.h"
+#endif
+
+#define NUM_AUTO 14
+
+typedef enum {
+    NORD,
+    SUD,
+    EST,
+    OVEST
+} Direzione;
+
+typedef struct {
+    int id;
+    Direzione dir;
+    int is_emergenza;
+    int arrivo_delay;
+} AutoInfo;
+
+// Risorse condivise e sincronizzazione
+static pthread_mutex_t mtx_stato = PTHREAD_MUTEX_INITIALIZER;
+static sem_t sem_incrocio;
+
+static int auto_in_incrocio = 0;
+static int emergenze_in_attesa = 0;
+static int auto_completate = 0;
+static Direzione dir_attiva = NORD;
+static int ultima_era_emergenza = 0;
+
+static const char* nome_direzione(Direzione d) {
+    switch (d) {
+        case NORD:  return "NORD";
+        case SUD:   return "SUD";
+        case EST:   return "EST";
+        case OVEST: return "OVEST";
+        default:    return "IGNOTA";
+    }
+}
